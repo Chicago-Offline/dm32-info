@@ -16,8 +16,8 @@ Comparison of programming/CPS options for the Baofeng DM-32UV.
 | Write codeplug | ✅ | ✅ | ✅ (on supported radios) | ✅ |
 | Firmware flashing | ✅ | ❌ | ❌ | ❌ |
 | Codeplug file format | Proprietary | `.neonplug` (zipped JSON) + CHIRP CSV | qdmr text config / YAML | JSON + CHIRP CSV |
-| CHIRP CSV import/export | ? | ✅ | ? | ? |
-| Repeater DB / location import | ? | ✅ (smart import) | ? | ? |
+| CHIRP CSV import/export | ? | ✅ | ? | ✅ |
+| Repeater DB / location import | ? | ✅ (smart import) | ? | ✅ |
 | Bulk table editing | ? | ✅ | ✅ | ? |
 | Open source | ❌ | ✅ | ✅ | ✅ |
 
