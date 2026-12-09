@@ -18,7 +18,7 @@ Comparison of programming/CPS options for the Baofeng DM-32UV.
 | Codeplug file format | Proprietary | `.neonplug` (zipped JSON) + CHIRP CSV | qdmr text config / YAML | JSON + CHIRP CSV |
 | CHIRP CSV import/export | ? | ✅ | ? | ✅ |
 | Repeater DB / location import | ? | ✅ (smart import) | ? | ✅ |
-| Bulk table editing | ? | ✅ | ✅ | ? |
+| Bulk table editing | ? | ✅ | ✅ | ✅ |
 | Open source | ❌ | ✅ | ✅ | ✅ |
 
 > `?` = not yet confirmed for the DM-32UV specifically. NeonPlug feature set per its [README](https://github.com/infamy/NeonPlug). Confirm qdmr's DM-32UV device support against its [supported-devices list](https://dm3mat.de/software/qdmr/) before relying on it — DMR CPS device support varies by model.
