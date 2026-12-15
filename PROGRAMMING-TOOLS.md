@@ -5,7 +5,7 @@ Comparison of programming/CPS options for the Baofeng DM-32UV.
 - **OEM CPS** — Baofeng's official Windows CPS ([download area](https://www.baofengradio.com/pages/download))
 - **NeonPlug** — web-based CPS, [neonplug.app](https://neonplug.app) · [repo](https://github.com/infamy/NeonPlug)
 - **qdmr** — open-source GUI DMR programmer, [dm3mat.de/software/qdmr](https://dm3mat.de/software/qdmr/) · [repo](https://github.com/hmatuschek/qdmr)
-- **DM-32UV Web CPS Studio** — web-based CPS for factory-firmware DM-32UV, dm32-program.netlify.app
+- **DM-32UV Web CPS Studio** — web-based CPS for factory-firmware DM-32UV, [dm32-program.pages.dev](https://dm32-program.pages.dev/) · [repo](https://github.com/K-Rebel/dm32uv-web-cps)
 
 | Feature | OEM CPS | NeonPlug | qdmr | DM-32UV Web CPS Studio |
 |---------|---------|----------|------|------------------------|
