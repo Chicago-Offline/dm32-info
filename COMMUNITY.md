@@ -57,8 +57,8 @@ SourceForge project exists, and the only GitHub mirror is frozen at 2022-12. Bin
 ## Open firmware: RadioFoundry (added 2026-11-25)
 
 [`RadioFoundry/RadioFoundry`](https://github.com/RadioFoundry/RadioFoundry) — MIT,
-created 2026-10-24, 186★. Multi-radio firmware (DMR Tier II/III, P25, NXDN, FM) with the
-DM-32UV as one of eight supported families off a single codebase. Full writeup in
+created 2026-10-24, **361★** (checked 2026-12-14). Multi-radio firmware (DMR Tier II/III,
+P25, NXDN, FM) with the DM-32UV as one of eight supported families off a single codebase. Full writeup in
 [FIRMWARE.md → RadioFoundry](FIRMWARE.md#radiofoundry--mit-multi-radio-firmware-and-the-best-hardware-documentation-we-have).
 
 **Why it belongs in this file specifically:** it changes the provenance picture. Most of
@@ -67,6 +67,23 @@ RadioFoundry's `docs/spec/hardware-dm32.md` is first-party, measured, and *publi
 the code that uses it* — SDR bench captures, PLL and PA key-up timing, full FD6818
 register sequences, flash JEDEC IDs, SHA-256 profiles of the stock vocoder blob. Where it
 and a forum relay disagree, prefer RadioFoundry and say so.
+
+**Ecosystem note (added 2026-12-14).** RadioFoundry has grown past a single repo since
+this section was written — it was 186★ then, **361★** now, and `docs/spec/` is ~90 files.
+Three things followed that are worth knowing about here:
+
+- A **fork tier** under the DM-32UV — `w2wfp/radioworks` (28★), HK6B, C4FM, an AES256
+  variant — catalogued in
+  [FIRMWARE.md → Downstream forks](FIRMWARE.md#downstream-forks--radiofoundry-derived-dm-32uv-firmware).
+  We have flashed none of them.
+- **[`RadioFoundryGateway`](https://github.com/RadioFoundry/RadioFoundryGateway)** (44★), the IP/
+  hotspot side the radio talks to over USB — BrandMeister, HBlink4, MQTT. This is the path
+  our own [`Chicago-Offline/dmr-cot`](https://github.com/Chicago-Offline/dmr-cot) uses for
+  Cursor-on-Target over DMR packet data.
+- **Third-party codeplug editors** for RadioFoundry firmware, listed in
+  [PROGRAMMING-TOOLS.md](PROGRAMMING-TOOLS.md#codeplug-tools-for-radiofoundry-firmware-added-2026-12-14).
+  Note the `radio_type` **6 = "MD-UV380"** trap documented there — it is expected
+  behaviour on a healthy DM-32UV, not a fault, and it breaks naive identity checks.
 
 It also resolves two things this file previously carried as open or unverified:
 

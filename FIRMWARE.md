@@ -10,7 +10,7 @@ builds of each other:
 | **Stock** (`DM32.*`) | Baofeng factory firmware | classic radios: **049**; newer FD6818B radios: **`DM32.NRFB.01.050`** — the archive now carries `New-Hardware-version-DM32_NRFB_050_20260529.bin` | Both our radios on **048**; standing rec is stay there |
 | **OpenDM32** | OpenGD77 port, uC/OS-III, binary-only, forum-distributed | 2026-09-27 HotFix | Flashed end-to-end from macOS ✅ |
 | **OpenDMR** | From-scratch FreeRTOS firmware, full source — adds **P25 / NXDN / M17 / YSF / D-STAR / AM / SSB** | **v0.12.8** (2026-12-14) — YSF landed v0.10.0, D-STAR v0.11.0 | Documented, **not flashed** — read the section before acting |
-| **RadioFoundry** | MIT, from-scratch multi-radio firmware — DM-32UV is one of **eight** supported radios off one codebase — and the best measured hardware documentation that exists for this radio | no tagged releases; tracked from `main` (`0a3e1353`, 2026-12-14) | Documented, **not flashed**; we already use its `docs/spec/` as reference |
+| **RadioFoundry** | MIT, from-scratch multi-radio firmware — DM-32UV is one of **eight** supported radios off one codebase — and the best measured hardware documentation that exists for this radio | no tagged releases; tracked from `main` (`59fa5a15`, 2026-12-15) | Documented, **not flashed**; we already use its `docs/spec/` as reference |
 | **WaveX** | GPL-3.0 from-scratch "phone-style" firmware + web installer — DMR, P25 **with trunking**, NXDN, YSF with WIRES-X, M17, D-STAR, APRS, satellites, SSTV both ways, FLEX/POCSAG | **v1.6** (2026-12-14); repo created 2026-12-07 | Documented, **not flashed** — see [the WaveX section](#wavex--fifth-lineage-phone-style-apps-and-a-browser-installer-new-dec-2026) |
 
 **Binaries are not committed here.** They're ~870 KB each and the community
@@ -494,8 +494,12 @@ flash: [Back up before flashing](#back-up-before-flashing--two-chips-one-irrepla
 ## RadioFoundry — MIT multi-radio firmware, and the best hardware documentation we have
 
 **New to this file 2026-11-25.** [`RadioFoundry/RadioFoundry`](https://github.com/RadioFoundry/RadioFoundry)
-— MIT, created **2026-10-24**, 186★, `main` at `900427cb` (2026-11-25). Website and web
-installer at [radiofoundry.org](https://radiofoundry.org).
+— MIT, created **2026-10-24**, **361★**, `main` at `59fa5a15` (2026-12-15).
+Website and web installer at [radiofoundry.org](https://radiofoundry.org).
+
+> ⬆ **Refreshed 2026-12-14.** This section first landed at 186★/`900427cb`. The project is
+> moving fast — stars nearly doubled in three weeks and `docs/spec/` has grown to ~90 files.
+> Re-check before quoting any number here.
 
 This is the fourth lineage and it is not a DM-32UV project. It is **one codebase, one
 shared core, a thin board layer per radio**, and the DM-32UV is one of **eight** families
@@ -529,6 +533,12 @@ worth knowing by name:
 | `docs/spec/pa-keyup.md`, `air-interface.md` | PA key-up timing and on-air framing, measured |
 | `docs/spec/cps-protocol.md` | The programming protocol over the cable |
 | `docs/spec/radios.md` | Cross-radio chip table — the fastest way to see which of our other radios share silicon |
+| `docs/spec/dm32-migration.md` | Stock → RadioFoundry migration path for this radio specifically |
+| `docs/spec/dm32-stock-cps.md` · `dm32-stock-codeplug.md` | The **factory** CPS protocol and codeplug layout, reverse-engineered and written down — useful even if you never flash RadioFoundry |
+| `docs/spec/rf-fd6818.md` | The FD6818 part itself, split out from the board doc |
+| `docs/spec/gotchas.md` | Hardware and firmware traps the authors hit — read before debugging anything |
+| `docs/spec/open-firmware-cps.md` | The CPS protocol open firmware exposes (see [the `radio_type` 6 trap](PROGRAMMING-TOOLS.md#-radio_type-6-reads-as-md-uv380--a-trap-for-third-party-cps)) |
+| `docs/spec/debuglink.md` | USB debug link — drives `tools/rfoundry_debug.py` (`diag`, `view`: 38 sections of live radio state) |
 
 That work is already load-bearing for us indirectly: **OpenDMR's FD6818 set-up B was taken
 from RadioFoundry** (`drivers/rf/fd6818/fd6818_setup_b.c`, MIT), and RadioFoundry is the
@@ -544,6 +554,58 @@ All of the above is read from the repo and its docs, dated 2026-11-25.
 
 It does **not** change [stay on 048](#does-this-change-the-stay-on-048-recommendation)
 either. Treat it for now as documentation we cite and a lineage we track.
+
+### Downstream forks — RadioFoundry-derived DM-32UV firmware
+
+**New 2026-12-14.** RadioFoundry being one codebase across eight radios means the DM-32UV
+now has a *fork* tier under it. These are not separate lineages — they are RadioFoundry
+with changes — but several target this radio directly and carry features upstream lacks.
+Counts verified live 2026-12-14.
+
+| Fork | What it adds for the DM-32UV | ★ | Last push |
+|---|---|---|---|
+| [`w2wfp/radioworks`](https://github.com/w2wfp/radioworks) | **The largest downstream fork.** "RadioWorks": DMR, P25, NXDN and FM for the DM-32UV, with its own programming software | 28 | 2026-12-14 |
+| [`thediex/HK6B-RadioFoundry-DM32UV`](https://github.com/thediex/HK6B-RadioFoundry-DM32UV) | HK6B V03E DM-32UV variant — source and docs only | 5 | 2026-12-14 |
+| [`lycanananas/RadioFoundryC4FM`](https://github.com/lycanananas/RadioFoundryC4FM) | C4FM / System Fusion | 8 | 2026-11-16 |
+| [`IrishPiratePenguin/Independent-Radio-Architecture`](https://github.com/IrishPiratePenguin/Independent-Radio-Architecture) | P25 Phase I/II, NXDN, DMR trunking **and AES256** on the DM-32UV | 1 | 2026-11-22 |
+| [`gjdothard/DM32Plus`](https://github.com/gjdothard/DM32Plus) | Firmware **and** codeplug editor, an explicit RadioFoundry offshoot | 1 | 2026-11-22 |
+| [`MabeCr/RadioFoundry-sat-firmware`](https://github.com/MabeCr/RadioFoundry-sat-firmware) | Satellite work; sibling repo carries DM-32 extensions | 2 | 2026-12-11 |
+
+Also seen but not re-verified on this pass: `thediex/HK6B-RadioFoundry-P117-Contribution`
+(Motorola Basic Privacy, offered upstream), `tallboyzt/RadioFoundry-chinese` (zh localization),
+`MabeCr/RadioFoundry-dm32-extensions`, and `wc8mi/crucible` (explicitly unaffiliated).
+
+🔴 **Same standing as the parent: we have flashed none of these.** A fork with one star
+and one push in three weeks is not a maintained firmware. The
+[two-chip backup rule](#back-up-before-flashing--two-chips-one-irreplaceable) applies with
+more force here, not less — and AES256 claims in particular deserve the scrutiny our own
+[049 constant-IV history](#aes-256-constant-iv-bug) taught us to apply.
+
+### RadioFoundryGateway — the IP side, and why it matters here
+
+[`RadioFoundry/RadioFoundryGateway`](https://github.com/RadioFoundry/RadioFoundryGateway)
+— 44★, last push 2026-12-12. Not firmware for the radio; it is the **DMR Tier II/III
+repeater, hotspot and IP gateway** that a RadioFoundry radio talks to. Runs on ESP32-S3,
+Linux, Raspberry Pi and macOS, ships a `.deb`, and serves a web UI on port **8080**.
+
+It speaks BrandMeister and HBlink4, does site linking, and — the part worth knowing —
+exposes **MQTT**. RF front ends it supports: a RadioFoundry radio, MMDVM, an
+OpenGD77 hotspot, RTL-SDR (16-channel RX) and PlutoSDR (15 RX / 8 TX).
+
+Why this is in a DM-32UV repo: the DM-32UV running RadioFoundry does **hotspot and IP
+networking over USB**, so the gateway is how packet data actually leaves the radio. Our own
+[`Chicago-Offline/dmr-cot`](https://github.com/Chicago-Offline/dmr-cot) rides exactly that path —
+Cursor-on-Target over DMR packet data through the gateway, no ATAK plugin required.
+Relevant upstream specs: `usb-network.md`, `tcp-services.md`, `ppp.md`, `mmdvm-protocol.md`, `mdns.md`.
+
+The org's third repo, [`RadioFoundry/SoapyLR20xx`](https://github.com/RadioFoundry/SoapyLR20xx)
+(3★), is a SoapySDR driver for the Semtech LR2021 — unrelated to this radio, listed so the
+org roster is complete.
+
+> **Finding discovery:** there is still **no `radiofoundry` GitHub topic**. The upstream repo
+> does now carry topics (`dm32`, `dmr`, `baofeng`, `p25`, `nxdn`, `trunking`, …), so
+> `topic:dm32` finds the parent — but forks and third-party tools are reachable only by
+> description search. Expect to miss some.
 
 ## Stock archive: no new release (checked 2026-11-23)
 
