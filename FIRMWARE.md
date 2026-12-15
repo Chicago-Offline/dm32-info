@@ -2,15 +2,16 @@
 
 Version tracking and flashing notes for the Baofeng DM-32UV.
 
-**Four firmware lineages now exist for this radio.** Keep them straight — they are not
+**Five firmware lineages now exist for this radio.** Keep them straight — they are not
 builds of each other:
 
 | Lineage | What it is | Latest seen | Our state |
 |---|---|---|---|
-| **Stock** (`DM32.*`) | Baofeng factory firmware | **049**, archive unchanged since 2026-07-20 | Both our radios on **048**; standing rec is stay there |
+| **Stock** (`DM32.*`) | Baofeng factory firmware | classic radios: **049**; newer FD6818B radios: **`DM32.NRFB.01.050`** — the archive now carries `New-Hardware-version-DM32_NRFB_050_20260529.bin` | Both our radios on **048**; standing rec is stay there |
 | **OpenDM32** | OpenGD77 port, uC/OS-III, binary-only, forum-distributed | 2026-09-27 HotFix | Flashed end-to-end from macOS ✅ |
-| **OpenDMR** | From-scratch FreeRTOS firmware, full source — adds **P25 / NXDN / M17 / AM / SSB** | **v0.9.2** (2026-11-25) | Documented, **not flashed** — read the section before acting |
-| **RadioFoundry** | MIT, from-scratch multi-radio firmware — DM-32UV is one of **eight** supported radios off one codebase — and the best measured hardware documentation that exists for this radio | no tagged releases; tracked from `main` (`900427cb`, 2026-11-25) | Documented, **not flashed**; we already use its `docs/spec/` as reference |
+| **OpenDMR** | From-scratch FreeRTOS firmware, full source — adds **P25 / NXDN / M17 / YSF / D-STAR / AM / SSB** | **v0.12.8** (2026-12-14) — YSF landed v0.10.0, D-STAR v0.11.0 | Documented, **not flashed** — read the section before acting |
+| **RadioFoundry** | MIT, from-scratch multi-radio firmware — DM-32UV is one of **eight** supported radios off one codebase — and the best measured hardware documentation that exists for this radio | no tagged releases; tracked from `main` (`0a3e1353`, 2026-12-14) | Documented, **not flashed**; we already use its `docs/spec/` as reference |
+| **WaveX** | GPL-3.0 from-scratch "phone-style" firmware + web installer — DMR, P25 **with trunking**, NXDN, YSF with WIRES-X, M17, D-STAR, APRS, satellites, SSTV both ways, FLEX/POCSAG | **v1.6** (2026-12-14); repo created 2026-12-07 | Documented, **not flashed** — see [the WaveX section](#wavex--fifth-lineage-phone-style-apps-and-a-browser-installer-new-dec-2026) |
 
 **Binaries are not committed here.** They're ~870 KB each and the community
 archive already hosts them with better provenance. This file records *which*
@@ -141,11 +142,12 @@ not mistaken for a newer part.
 
 #### FD6818B: who supports it, and how well
 
-| Project | State (2026-11-25) |
+| Project | State (2026-12-14) |
 |---|---|
-| **Stock** | Broken on the newer section before `050`. `DM32.NRFB.01.050` is the factory build these radios ship with. |
+| **Stock** | Broken on the newer section before `050`. `DM32.NRFB.01.050` is the factory build these radios ship with — and it is now in the archive as [`New-Hardware-version-DM32_NRFB_050_20260529.bin`](https://github.com/M7OCM/DM-32UV/tree/DM-32UV-Firmware-(most-common)) on the most-common branch. |
 | **[RadioFoundry](#radiofoundry--mit-multi-radio-firmware-and-the-best-hardware-documentation-we-have)** | Detects at start-up and carries both set-ups. Confirmed by **two users with the newer section**: FM receive and transmit (carrier ~0.5 ppm high on an SDR), a clean 6 s DMR capture (107 bursts, every LC/RS/CRC good, no bit errors), and a DMR private call both ways through a local repeater. Still open on the newer section: CTCSS/DCS, battery save, and **air band AM — set-up B does not have it yet**. |
-| **OpenDMR** | `v0.9.2` claims "first support for the newer radios with the FD6818B RF chip"; the follow-on prerelease [`fd6818b-test1`](https://github.com/va3bpf/OpenDMR/releases/tag/fd6818b-test1) adds the lock probe and a **Menu → Firmware info → RF ID** page (registers `0x00`/`0x3D` at boot, plus the set-up found: `A`, `B` or `-`). Its set-up B is **taken from RadioFoundry** (`docs/spec/hardware-dm32.md` §8.10, `drivers/rf/fd6818/fd6818_setup_b.c`, MIT). 🔴 Verified only that it does not regress two **classic** radios — the author owns no newer one, and `fd6818b-test1` is explicitly "not a release." #162 and #174 are both still open. |
+| **OpenDMR** | `v0.9.2` claims "first support for the newer radios with the FD6818B RF chip"; the follow-on prerelease [`fd6818b-test1`](https://github.com/va3bpf/OpenDMR/releases/tag/fd6818b-test1) adds the lock probe and a **Menu → Firmware info → RF ID** page (registers `0x00`/`0x3D` at boot, plus the set-up found: `A`, `B` or `-`). Its set-up B is **taken from RadioFoundry** (`docs/spec/hardware-dm32.md` §8.10, `drivers/rf/fd6818/fd6818_setup_b.c`, MIT). 🔴 At the 2026-11-25 snapshot this was verified only not to regress two **classic** radios. **Update 2026-12-14:** #162 and #174 are both **closed**, FD6818B support is in mainline releases, and v0.12.8's notes still carry "AM and FM transmit fixes for the newer FD6818B RF chip" — i.e. supported, actively being fixed. |
+| **WaveX** | v1.2 (2026-12-10) ran on 01.050 radios but with VOX and DMR-RX issues; **v1.3 (2026-12-11) fixed DMR on the newer radios** ("RF section B" in its Radio check) by feeding receive audio to the DMR chip the way stock 01.050 does, and listening only to the channel's colour code there ([#11](https://github.com/uv32-wavex/wavex-dm32/issues/11), [#31](https://github.com/uv32-wavex/wavex-dm32/issues/31)). |
 
 ✅ **Our two radios are not affected.** Both are `DM32.01.048`, both ridged ⇒ ROW ⇒ classic
 section / set-up A. Nothing here changes
@@ -153,8 +155,8 @@ section / set-up A. Nothing here changes
 
 **Practical rule:** if you acquire a DM-32UV shipping with `DM32.NRFB.*`, assume the newer
 RF section. Do not flash stock `046`–`049` onto it — you will get a deaf radio — and do
-not expect any open firmware older than RadioFoundry's `rf_detect` / OpenDMR 0.9.2 to put
-the carrier where you asked for it.
+not expect any open firmware older than RadioFoundry's `rf_detect` / OpenDMR 0.9.2 /
+WaveX 1.3 to put the carrier where you asked for it.
 
 ### The soft-brick warning stands on its own
 
@@ -272,8 +274,8 @@ Sizes: `01.01.049` 869,688 B · `01.L01.048` 860,416 B ·
 
 ## OpenDMR — third firmware lineage, P25 / NXDN / M17 (NEW, Nov 2026)
 
-**Snapshot 2026-11-25, latest release v0.9.2 (2026-11-25 19:32 UTC). This project did not
-exist at our last firmware survey.** It ships roughly one release per day — five in the
+**Snapshot 2026-11-25 (v0.9.2), refreshed 2026-12-14 — latest release is now v0.12.8
+(2026-12-14 16:57 UTC); see [Since the v0.9.2 snapshot](#since-the-v092-snapshot-0100--0128-updated-2026-12-14). This project did not exist at our 2026-09-02 firmware survey.** It ships roughly one release per day — five in the
 three days since our previous snapshot — so treat every version number below as a dated
 observation, not a standing fact. Re-check before quoting.
 
@@ -346,7 +348,28 @@ version you must skip.**
 restart → auto-beacon on boot → restart. Reported by BG8AM, fixed in 0.9.1 (#159). If you
 are somehow stuck on 0.9.0, set APRS mode to Off or send via AFSK until you can update.
 
+### Since the v0.9.2 snapshot: 0.10.0 → 0.12.8 (updated 2026-12-14)
+
+The one-release-a-day cadence held. Headlines only — details in each
+[release](https://github.com/va3bpf/OpenDMR/releases):
+
+| Version | Date (UTC) | What it adds |
+|---|---|---|
+| `v0.10.0` | 2026-11-27 | **Yaesu System Fusion (YSF)** voice; keypad lock on SK1 + #; a channel's own DMR ID transmitted; faster DTMF. CPS 0.13.0. |
+| `v0.11.0` | 2026-12-04 | **D-STAR** voice, received and sent; Monitor keys. CPS 0.14.0. |
+| `v0.12.0` | 2026-12-05 | **True-colour card UI**; smoother Chinese; dual-watch, scan-on-boot, P25, YSF and cable fixes. CPS 0.14.1. |
+| `v0.12.1`–`v0.12.8` | 2026-12-07 → 2026-12-14 | Fix stream, roughly one a day. `v0.12.8` (current, 2026-12-14): long talk-group details no longer cut off, quieter APRS/satellite audio, **AM and FM transmit fixes for the newer FD6818B RF chip**, editing/lockout/**P25 trunking** fixes. CPS 0.14.4. |
+
+So since our snapshot the mode list grew to **DMR / FM / P25 / NXDN / M17 / YSF / D-STAR**
+(plus AM/USB/LSB receive), P25 gained trunking, and FD6818B support moved from "prerelease,
+untested on real hardware" to mainline (issues #162/#174 both closed). The mode table and
+hashes above are still the **v0.9.2** picture — re-check the latest release before quoting
+any of it as current.
+
 ### Getting it / updating
+
+⚠️ Asset names and SHA256s below are the **v0.9.2** set (our dated snapshot). Current
+releases follow the same pattern with their own `SHA256SUMS.txt`.
 
 Release assets (v0.9.2): `OpenDMR-0.9.2.zip` (2,289,091 B) — firmware `opendmr.bin`,
 their own CPS `opendmr-cps.html` **0.13.0**, tools, install guide and user manual (EN/ZH);
@@ -409,6 +432,64 @@ upgrade-mode header). Clone with `--recursive`: `vocoder/`, `p25/` and `nxdn/` a
 **No.** That recommendation is about *stock* firmware, and the stock archive has not moved
 (see below). OpenDMR is a separate decision: it replaces the stock firmware wholesale, and
 we have not flashed or evaluated it. Nothing here is a recommendation to flash.
+
+## WaveX — fifth lineage: phone-style apps and a browser installer (NEW, Dec 2026)
+
+**Snapshot 2026-12-14, latest release v1.6 (2026-12-14 14:14 UTC).** Same caveat as
+OpenDMR: it ships roughly a release a day, so every version number here is a dated
+observation.
+
+[`uv32-wavex/wavex-dm32`](https://github.com/uv32-wavex/wavex-dm32) — "Custom firmware
+for the Baofeng DM-32." Repo created **2026-12-07**, already at v1.6 one week later.
+**GPL-3.0** — the only DM-32 replacement firmware under a standard open licence
+(OpenDMR is non-commercial, OpenDM32 binary-only). Website, docs, installer and web
+tools at [wavexradio.com/dm32](https://wavexradio.com/dm32/). Each release ships the
+firmware `.bin` with SHA256, a single-file offline HTML installer, and a source tarball
+stated to rebuild the `.bin` byte-for-byte.
+
+### What it is
+
+A from-scratch "new operating system" UI: phone-style home-screen apps rather than a
+classic radio menu tree. Modes and features as of v1.6:
+
+- **DMR** — incl. interop with stock/AnyTone/TYT radios (private call requests, radio
+  checks, call alerts, Motorola TMS texts — v1.5), roaming, texts, private calls from a
+  Call app, 326k-ID database
+- **P25 with trunking**, **NXDN**, **YSF with WIRES-X** (per-channel DG-ID in v1.6),
+  **M17**, **D-STAR** (1,455 reflectors; XLX via Pi-Star DMRGateway)
+- **APRS** (group watch, messaging, ISS digipeater), satellites with pass prediction and
+  Doppler, **SSTV receive *and* transmit**, **FLEX + POCSAG** pagers, NOAA SAME weather
+  alerts, spectrum scope, CB/VOR/aviation receive, CAT via rigctld — and Pac-Man
+- **4,000 channels in 128 zones** stored on the radio, editable on the radio (v1.1)
+
+### How it relates to the other lineages
+
+**It is a separate project, not a GitHub fork of anything.** Its credits name the P25
+IMBE vocoder by Pavel Yazev (GPL), **RadioFoundry's MBE 2400 front end, Golay code and
+web-flasher/universal loader (MIT)**, Codec 2 (LGPL), PicoSSTV, multimon-ng's FLEX
+decoder, and XE1POC's `DM32-nxdn-p25` + MMDVMHost as frame references — but **not
+OpenDMR or OpenDM32**, despite the near-identical mode list. OpenDMR remains active in
+parallel (both projects released on 2026-12-14). Contributors visible in its PRs:
+EA7JRS, remko janse, David Arroyo, and others.
+
+### Install path (why it's interesting even unflashed)
+
+The installer runs **in the browser** (Chrome/Edge, Web Serial; ported from
+RadioFoundry's web flasher) and **never writes the radio's update mode**, so Baofeng's
+own installer can always restore stock, even after a failed install. The
+[backup page](https://wavexradio.com/dm32/backup) saves calibration + channels from
+stock firmware before the first flash. Newer **FD6818B / 01.050 radios are supported
+from v1.3** — see [the FD6818B table](#fd6818b-who-supports-it-and-how-well).
+
+Web tooling on the site: **WaveX CPS**, **Channel Manager** (1.2.3 beta), a zone/CSV
+editor with CHIRP import, a browser emulator ("try it"), and a repeater-by-ZIP lookup.
+
+### 🔴 Not verified by us
+
+**We have not flashed WaveX on either radio, and nothing above is first-hand.** It is
+read from the repo, releases and website on 2026-12-14. The project is one week old —
+treat stability claims accordingly. The same two-chip backup rule applies before any
+flash: [Back up before flashing](#back-up-before-flashing--two-chips-one-irreplaceable).
 
 ## RadioFoundry — MIT multi-radio firmware, and the best hardware documentation we have
 

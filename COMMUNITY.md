@@ -77,6 +77,17 @@ It also resolves two things this file previously carried as open or unverified:
   that ships as `DM32.NRFB.01.050` — see
   [FIRMWARE.md → FD6818B](FIRMWARE.md#fd6818b-a-new-rf-section-a-different-axis-from-the-button-families).
 
+## Open firmware: WaveX (added 2026-12-14)
+
+[`uv32-wavex/wavex-dm32`](https://github.com/uv32-wavex/wavex-dm32) — GPL-3.0, created
+2026-12-07, v1.6 by 2026-12-14. Phone-style-app firmware with a Web Serial browser
+installer (ported from RadioFoundry's web flasher) that never writes the radio's update
+mode. Separate project from OpenDMR — its credits pull from RadioFoundry (MBE front end,
+Golay, loader), Pavel Yazev's IMBE, Codec 2 and XE1POC's `DM32-nxdn-p25`, not from
+OpenDMR/OpenDM32. Community on Discord via [wavexradio.com](https://wavexradio.com/dm32/).
+Full writeup in
+[FIRMWARE.md → WaveX](FIRMWARE.md#wavex--fifth-lineage-phone-style-apps-and-a-browser-installer-new-dec-2026).
+
 ## Hardware findings (Koshak board-level RE, ROW units)
 
 - **Main chip is `HR_C7000`** — CK803S C-SKY 32-bit RISC core (Alibaba), 288 KB

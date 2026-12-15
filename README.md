@@ -5,7 +5,7 @@ Quick-reference links for the **Baofeng DM-32UV** DMR handheld.
 ## Docs
 - [SPECS.md](SPECS.md) — DM-32UV hardware specs
 - [PROGRAMMING-TOOLS.md](PROGRAMMING-TOOLS.md) — OEM CPS vs NeonPlug vs qdmr
-- [FIRMWARE.md](FIRMWARE.md) — version history, firmware families (stock / OpenDM32 / **OpenDMR**), AES-256 constant-IV status, SHA256s, recovery
+- [FIRMWARE.md](FIRMWARE.md) — version history, the five firmware lineages (stock / OpenDM32 / **OpenDMR** / **RadioFoundry** / **WaveX**), the FD6818B RF-section split, AES-256 constant-IV status, SHA256s, recovery
 - [COMMUNITY.md](COMMUNITY.md) — upstream community map (infotex58.ru et al.), OpenDM-32 (OpenGD77 port), hardware RE (HR_C7000/FD6818), firmware mods
 
 > ⚠️ **There is more than one kind of DM-32UV, and flashing the wrong firmware
@@ -75,8 +75,19 @@ receiver. Their `docs/p25.md` is the best public description of that path we hav
 
 🔶 **We have not flashed it.** Everything recorded is from the project's own releases and
 docs; our verified macOS flashing result is for OpenDM32, a different firmware. Releasing
-~daily (v0.8.2 as of 2026-11-22), so re-check versions before quoting.
+~daily (v0.12.8 as of 2026-12-14 — **YSF** landed in v0.10.0, **D-STAR** in v0.11.0,
+P25 gained trunking), so re-check versions before quoting.
 Detail, hashes and traps: [FIRMWARE.md → OpenDMR](FIRMWARE.md#opendmr--third-firmware-lineage-p25--nxdn--m17-new-nov-2026).
+
+## WaveX — phone-style firmware with a browser installer (new, Dec 2026)
+Repo (GPL-3.0): https://github.com/uv32-wavex/wavex-dm32 · Site: https://wavexradio.com/dm32/
+
+A **fifth** lineage, created 2026-12-07 and at v1.6 a week later. Phone-style app UI;
+DMR, P25 with trunking, NXDN, YSF with WIRES-X, M17, D-STAR, APRS, satellites, SSTV both
+ways, FLEX/POCSAG, 4,000 channels. Installs from the browser and never touches the
+radio's update mode, so stock always restores. Supports the newer FD6818B / 01.050
+radios from v1.3. 🔶 **We have not flashed it.**
+Detail: [FIRMWARE.md → WaveX](FIRMWARE.md#wavex--fifth-lineage-phone-style-apps-and-a-browser-installer-new-dec-2026).
 
 ## OpenDM32 — OpenGD77 ported to the DM-32
 Forum thread (primary source, Russian): http://infotex58.ru/forum/index.php?topic=1168.0
